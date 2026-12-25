@@ -1,12 +1,14 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
-const sections = ["home", "about", "projects", "contact"];
+const sections = ["home", "about", "projects", "contact", "experience", "skills"];
 
 function Navbar() {
   const [active, setActive] = useState("home");
   const [menuOpen, setMenuOpen] = useState(false);
-  const [dark, setDark] = useState(true);
+  const [dark, setDark] = useState(() =>
+    document.documentElement.classList.contains("dark")
+  );
 
   // 🔹 Scroll spy
   useEffect(() => {
@@ -23,7 +25,12 @@ function Navbar() {
         }
       });
 
-      setActive(current);
+      // The last section can be too short to reach the top of the window.
+      const atBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 2;
+
+      setActive(atBottom ? sections[sections.length - 1] : current);
     };
 
     window.addEventListener("scroll", handleScroll);
@@ -33,7 +40,12 @@ function Navbar() {
   // 🔹 Dark mode toggle
   useEffect(() => {
     const root = document.documentElement;
-    dark ? root.classList.add("dark") : root.classList.remove("dark");
+    root.classList.toggle("dark", dark);
+    try {
+      localStorage.setItem("theme", dark ? "dark" : "light");
+    } catch {
+      // Storage can be blocked; the theme still changes for this visit.
+    }
   }, [dark]);
 
   return (
@@ -41,7 +53,7 @@ function Navbar() {
       <div className="max-w-6xl mx-auto flex justify-between items-center px-6 py-4">
 
         {/* Logo */}
-        <h1 className="text-sky-400 font-bold">Martin</h1>
+        <a href="#home" className="text-sky-400 font-bold">Martin</a>
 
         {/* Desktop Menu */}
         <div className="hidden md:flex gap-6 items-center">
@@ -58,7 +70,7 @@ function Navbar() {
               {section}
 
               <span
-                className={`absolute left-0 -bottom-1 h-[2px] bg-sky-400 transition-all ${
+                className={`absolute left-0 -bottom-1 h-0.5 bg-sky-400 transition-all ${
                   active === section ? "w-full" : "w-0"
                 }`}
               />
@@ -68,6 +80,7 @@ function Navbar() {
           {/* 🌙 Toggle */}
           <button
             onClick={() => setDark(!dark)}
+            aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}
             className="ml-4 px-3 py-1 border rounded-lg"
           >
             {dark ? "☀️" : "🌙"}
@@ -76,7 +89,9 @@ function Navbar() {
 
         {/* Mobile Button */}
         <button
-          className="md:hidden text-2xl"
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={menuOpen}
+          className="md:hidden text-2xl px-2"
           onClick={() => setMenuOpen(!menuOpen)}
         >
           ☰

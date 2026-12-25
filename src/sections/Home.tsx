@@ -1,8 +1,9 @@
 
+import { projects, skillGroups } from "../data/portfolio";
+
 function Home() {
   return (
     <section
-      id="home"
       className="min-h-screen px-6 py-24 bg-slate-900 text-white"
     >
       <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
@@ -16,20 +17,20 @@ function Home() {
           </div>
 
           {/* Title */}
-          <h1 className="text-4xl md:text-5xl font-bold mb-6">
+          <h2 className="text-4xl md:text-5xl font-bold mb-6">
             Building Digital Solutions for{" "}
-            <span className="bg-gradient-to-r from-sky-400 to-orange-400 bg-clip-text text-transparent">
+            <span className="bg-linear-to-r from-sky-400 to-orange-400 bg-clip-text text-transparent">
               Real-World Impact
             </span>
-          </h1>
-
-          {/* Subtitle */}
-          <h2 className="text-xl font-semibold mb-4">
-            Passionate Software Developer
           </h2>
 
+          {/* Subtitle */}
+          <h3 className="text-xl font-semibold mb-4">
+            Passionate Software Developer
+          </h3>
+
           {/* Description */}
-          <p className="text-gray-400 text-xl mb-4 leading-relaxed font-['Zen_Dots']">
+          <p className="text-gray-400 text-xl mb-4 leading-relaxed font-['Zen_Dots',sans-serif]">
             I'm a software engineering student and full-stack developer
             focused on building modern, scalable, and user-friendly applications.
             I enjoy turning ideas into real digital solutions that solve everyday problems.
@@ -56,12 +57,12 @@ function Home() {
         <div className="grid grid-cols-2 gap-6">
 
           <div className="bg-slate-800/50 p-6 rounded-xl text-center border border-slate-700 hover:scale-105 transition">
-            <h2 className="text-3xl font-bold text-sky-400">6+</h2>
+            <h2 className="text-3xl font-bold text-sky-400">{projects.length}</h2>
             <p className="text-gray-400 text-sm">Projects Built</p>
           </div>
 
           <div className="bg-slate-800/50 p-6 rounded-xl text-center border border-slate-700 hover:scale-105 transition">
-            <h2 className="text-3xl font-bold text-orange-400">5+</h2>
+            <h2 className="text-3xl font-bold text-orange-400">{skillGroups.flatMap((group) => group.skills).length}</h2>
             <p className="text-gray-400 text-sm">Technologies</p>
           </div>
 

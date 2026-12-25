@@ -1,29 +1,38 @@
 import { useState, type FormEvent } from "react";
 import Socials from "../components/Socials";
+import { contact } from "../data/portfolio";
 
 const Contact = () => {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
-  const [submitted, setSubmitted] = useState<{
-    name: string;
-    email: string;
-    message: string;
-  } | null>(null);
+  const [openedIn, setOpenedIn] = useState("");
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
-    const formData = { name, email, message };
-    console.log("Contact form submitted:", formData);
-    setSubmitted(formData);
-    setName("");
-    setEmail("");
-    setMessage("");
+    // The site has no server, so the message opens ready to send in WhatsApp
+    // or the visitor's email app. The clicked button decides which.
+    const { submitter } = event.nativeEvent as SubmitEvent;
+    const text = `${message.trim()}\n\n${name.trim()}\n${email}`;
+
+    if (submitter?.getAttribute("value") === "email") {
+      const subject = encodeURIComponent(`Portfolio message from ${name.trim()}`);
+      window.location.href = `mailto:${contact.email}?subject=${subject}&body=${encodeURIComponent(text)}`;
+      setOpenedIn("your email app");
+      return;
+    }
+
+    window.open(
+      `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(text)}`,
+      "_blank",
+      "noopener,noreferrer"
+    );
+    setOpenedIn("WhatsApp");
   };
 
   return (
-    <div className="min-h-screen bg-[#0f172a] text-white flex items-center justify-center px-6 py-12">
+    <section id="contact" className="min-h-screen bg-[#0f172a] text-white flex items-center justify-center px-6 py-12">
       <div className="max-w-5xl w-full grid md:grid-cols-2 gap-10">
 
         {/* LEFT SIDE - INFO */}
@@ -38,9 +47,9 @@ const Contact = () => {
           </p>
 
           <div className="space-y-3 text-gray-300">
-            <p>📧 Email: martin249jesus@gmail.com</p>
-            <p>📞 Phone: +255 659 853 584</p>
-            <p>📍 Location: Dodoma, Tanzania</p>
+            <p>📧 Email: {contact.email}</p>
+            <p>📞 Phone: {contact.phone}</p>
+            <p>📍 Location: {contact.location}</p>
           </div>
 
           {/* SOCIAL LINKS */}
@@ -56,6 +65,10 @@ const Contact = () => {
         >
           <input
             type="text"
+            name="name"
+            aria-label="Your name"
+            autoComplete="name"
+            required
             placeholder="Your Name"
             value={name}
             onChange={(event) => setName(event.target.value)}
@@ -64,6 +77,10 @@ const Contact = () => {
 
           <input
             type="email"
+            name="email"
+            aria-label="Your email"
+            autoComplete="email"
+            required
             placeholder="Your Email"
             value={email}
             onChange={(event) => setEmail(event.target.value)}
@@ -72,38 +89,38 @@ const Contact = () => {
 
           <textarea
             rows={5}
+            name="message"
+            aria-label="Your message"
+            required
             placeholder="Your Message"
             value={message}
             onChange={(event) => setMessage(event.target.value)}
             className="w-full p-3 rounded-lg bg-[#0f172a] border border-gray-600 focus:outline-none focus:border-blue-400"
           ></textarea>
 
-          
-          <a
-              href="https://wa.link/9h51ym"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-4 rounded-xl border border-slate-700 hover:border-sky-400 hover:text-sky-400 transition"
+          <button
+            type="submit"
+            value="whatsapp"
+            className="w-full py-3 rounded-lg bg-linear-to-r from-blue-500 to-purple-600 hover:opacity-90 transition font-semibold text-white"
           >
-            <button
-              className="w-full py-3 rounded-lg bg-gradient-to-r from-blue-500 to-purple-600 hover:opacity-90 transition font-semibold text-white"
-            >
-              Send Message
-            </button>
-          </a> 
+            Send Message
+          </button>
 
-          {submitted && (
-            <div className="rounded-xl border border-green-500 bg-green-950/80 p-4 text-green-100">
-              <p className="font-semibold mb-2">Message received</p>
-              <p><strong>Name:</strong> {submitted.name}</p>
-              <p><strong>Email:</strong> {submitted.email}</p>
-              <p><strong>Message:</strong> {submitted.message}</p>
-            </div>
-          )}
+          <button
+            type="submit"
+            value="email"
+            className="w-full py-3 rounded-lg border border-gray-600 hover:border-blue-400 hover:text-blue-400 transition font-semibold"
+          >
+            Send by Email Instead
+          </button>
+
+          <p role="status" className="text-sm text-green-300">
+            {openedIn && `Your message is ready in ${openedIn}. Press send there to finish.`}
+          </p>
         </form>
 
       </div>
-    </div>
+    </section>
   );
 };
 

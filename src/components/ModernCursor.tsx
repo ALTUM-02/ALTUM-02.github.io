@@ -18,18 +18,13 @@ function ModernCursor() {
 
     window.addEventListener("mousemove", moveCursor);
 
-    // 🔥 Hover detection
-    const hoverElements = document.querySelectorAll(
-      "a, button, .project-card"
-    );
+    // 🔥 Hover detection (also covers elements added later, like the popup)
+    const handleMouseOver = (e: MouseEvent) => {
+      const target = e.target as Element;
+      setHovering(target.closest("a, button, .project-card") !== null);
+    };
 
-    const handleMouseEnter = () => setHovering(true);
-    const handleMouseLeave = () => setHovering(false);
-
-    hoverElements.forEach((el) => {
-      el.addEventListener("mouseenter", handleMouseEnter);
-      el.addEventListener("mouseleave", handleMouseLeave);
-    });
+    window.addEventListener("mouseover", handleMouseOver);
 
     // 🔥 Scroll section detection
     const handleScroll = () => {
@@ -72,16 +67,12 @@ function ModernCursor() {
     return () => {
       window.removeEventListener("mousemove", moveCursor);
       window.removeEventListener("scroll", handleScroll);
-
-      hoverElements.forEach((el) => {
-        el.removeEventListener("mouseenter", handleMouseEnter);
-        el.removeEventListener("mouseleave", handleMouseLeave);
-      });
+      window.removeEventListener("mouseover", handleMouseOver);
     };
   }, []);
 
   return (
-    <>
+    <div className="hidden pointer-fine:block" aria-hidden="true">
       {/* 🔥 Outer Ring */}
       <motion.div
         className="pointer-events-none fixed top-0 left-0 z-[9999] rounded-full border mix-blend-difference"
@@ -141,7 +132,7 @@ function ModernCursor() {
           damping: 20,
         }}
       />
-    </>
+    </div>
   );
 }
 

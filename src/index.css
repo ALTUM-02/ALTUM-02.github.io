@@ -1,10 +1,26 @@
 @import "tailwindcss";
-@import url('https://fonts.googleapis.com/css2?family=Zen+Dots&display=swap');
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+
+/* The theme button sets .dark on <html>; without this line Tailwind 4 only follows the OS. */
+@custom-variant dark (&:where(.dark, .dark *));
 
 html {
   scroll-behavior: smooth;
-  cursor: none;
+  scroll-padding-top: 4rem;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* The custom cursor replaces the normal one only where there is a mouse. */
+@media (pointer: fine) {
+  html {
+    cursor: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

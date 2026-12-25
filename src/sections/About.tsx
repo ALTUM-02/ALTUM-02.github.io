@@ -23,11 +23,11 @@ function About() {
 
         {/* 🔹 Description */}
         <motion.p
-          className="text-gray-400 leading-relaxed mb-12"
+          className="text-gray-600 dark:text-gray-400 leading-relaxed mb-12"
           variants={fadeUp}
         >
           I am a passionate developer focused on building modern,
-          responsive, and user-friendly web applications using React.
+          responsive, and user-friendly web applications using React and Django.
           I enjoy solving real-world problems, learning new technologies,
           and continuously improving my skills.
         </motion.p>
@@ -39,37 +39,37 @@ function About() {
         >
           {/* Card 1 */}
           <motion.div
-            className="bg-slate-800 p-6 rounded-xl"
+            className="bg-slate-800 text-white p-6 rounded-xl"
             variants={fadeUp}
             whileHover={{ scale: 1.05 }}
           >
             <h3 className="text-xl font-semibold mb-2">Frontend</h3>
             <p className="text-gray-400">
-              React, Tailwind CSS, JavaScript
+              React, TypeScript, JavaScript, Tailwind CSS
             </p>
           </motion.div>
 
           {/* Card 2 */}
           <motion.div
-            className="bg-slate-800 p-6 rounded-xl"
+            className="bg-slate-800 text-white p-6 rounded-xl"
             variants={fadeUp}
             whileHover={{ scale: 1.05 }}
           >
             <h3 className="text-xl font-semibold mb-2">Backend</h3>
             <p className="text-gray-400">
-              Django, APIs, Databases
+              Python, Django, REST APIs, JWT, SQLite
             </p>
           </motion.div>
 
           {/* Card 3 */}
           <motion.div
-            className="bg-slate-800 p-6 rounded-xl"
+            className="bg-slate-800 text-white p-6 rounded-xl"
             variants={fadeUp}
             whileHover={{ scale: 1.05 }}
           >
             <h3 className="text-xl font-semibold mb-2">Tools</h3>
             <p className="text-gray-400">
-              Git, GitHub, VS Code
+              Git, GitHub, Vite, VS Code
             </p>
           </motion.div>
         </motion.div>
