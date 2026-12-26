@@ -38,12 +38,10 @@ function Hero() {
         <div className="flex justify-center gap-4 mt-6">
 
           <a
-            href="https://github.com/ALTUM-02"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="#contact"
             className="px-6 py-3 rounded-xl bg-linear-to-r from-slate-700 to-slate-900 text-white font-medium hover:scale-105 transition"
           >
-          View Code
+          Contact Me
           </a>
 
           <a
@@ -62,4 +60,4 @@ function Hero() {
   );
 }
 
-export default Hero;
+export default Hero

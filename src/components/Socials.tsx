@@ -1,9 +1,8 @@
-import { FaGithub, FaLinkedin, FaEnvelope, FaWhatsapp } from "react-icons/fa";
+import { FaLinkedin, FaEnvelope, FaWhatsapp } from "react-icons/fa";
 import { FaInstagram } from "react-icons/fa6";
 import { contact } from "../data/portfolio";
 
 const socials = [
-  { name: "GitHub", href: "https://github.com/ALTUM-02", icon: FaGithub },
   { name: "LinkedIn", href: "https://www.linkedin.com/in/martingeorge", icon: FaLinkedin },
   { name: "Instagram", href: "https://instagram.com/martin_jesus02", icon: FaInstagram },
   { name: "WhatsApp", href: "https://wa.link/9h51ym", icon: FaWhatsapp },

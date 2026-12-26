@@ -98,9 +98,9 @@ export default function Skills({ onPickSkill }: Props) {
 
       </div>
 
-      {/* All skills found in the GitHub repositories */}
+      {/* All skills used in the projects */}
       <div className="max-w-6xl mx-auto mt-16">
-        <h3 className="text-2xl font-bold text-center mb-2">Skills From My GitHub</h3>
+        <h3 className="text-2xl font-bold text-center mb-2">Skills From My Projects</h3>
         <p className="text-gray-400 text-center mb-10">
           Choose a skill to see the projects that use it.
         </p>

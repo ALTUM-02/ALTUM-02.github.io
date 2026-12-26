@@ -94,12 +94,11 @@ function ProjectModal({ project, onClose }: Props) {
         </ul>
 
         <a
-          href={project.link}
-          target="_blank"
-          rel="noopener noreferrer"
+          href="#contact"
+          onClick={onClose}
           className="block bg-sky-400 text-slate-900 font-medium px-4 py-3 rounded-lg text-center hover:bg-sky-300 transition"
         >
-          View Code on GitHub
+          Ask Me About This Project
         </a>
       </motion.div>
     </motion.div>,
