@@ -57,7 +57,7 @@ function HomePage() {
       <section
         id="home"
         ref={hero}
-        className="hero-glow relative min-h-svh -mt-68px pt-24 pb-28 flex items-center justify-center overflow-hidden"
+        className="hero-glow relative min-h-svh -mt-[68px] pt-24 pb-28 flex items-center justify-center overflow-hidden"
       >
         <motion.div aria-hidden className="absolute inset-0" style={{ opacity: fade }}>
           <Background className="absolute inset-0 opacity-60" />

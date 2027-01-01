@@ -118,6 +118,8 @@ function SkillUniverse({ onPick }: Props) {
 
     const resize = () => {
       const ratio = window.devicePixelRatio || 1;
+      // Narrow screens look down from higher up, which spreads the rings out.
+      if (!width && element.clientWidth < 640) view.current.tilt = 1.1;
       width = element.clientWidth;
       height = element.clientHeight;
       canvas.width = width * ratio;
@@ -210,7 +212,10 @@ function SkillUniverse({ onPick }: Props) {
             >
               <Icon size={24} color={color} />
             </span>
-            <span className="text-xs font-bold whitespace-nowrap text-white [text-shadow:0_0_6px_#000]">{name}</span>
+            {/* There is no room for every name on a phone; the icon links still announce it. */}
+            <span className={`text-xs font-bold whitespace-nowrap text-white [text-shadow:0_0_6px_#000] ${active ? "" : "sr-only sm:not-sr-only"}`}>
+              {name}
+            </span>
           </button>
         );
       })}

@@ -40,9 +40,9 @@ function ProjectsPage() {
         Web apps, APIs and learning projects built with Django and React.
       </PageHeader>
 
-      <dl className="flex flex-wrap justify-center mb-12">
+      <dl className="grid grid-cols-2 gap-y-4 sm:flex sm:justify-center mb-12">
         {stats.map(({ label, value }) => (
-          <div key={label} className="flex flex-col-reverse px-6 py-2 text-center border-l border-card-line first:border-l-0">
+          <div key={label} className="flex flex-col-reverse px-6 py-2 text-center border-card-line sm:border-l sm:first:border-l-0">
             <dt className="text-[11px] font-bold tracking-wider uppercase text-muted">{label}</dt>
             <dd className="text-3xl font-black text-ink">{value}</dd>
           </div>

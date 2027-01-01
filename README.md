@@ -1,6 +1,6 @@
 # Martin George: portfolio
 
-Personal portfolio built with React, TypeScript, Tailwind CSS, Framer Motion and Vite.
+Personal portfolio built with React, TypeScript, Tailwind CSS, Framer Motion, React Router and Vite.
 
 ## Run it
 
@@ -11,7 +11,11 @@ npm run dev
 
 ## Update the content
 
-Projects, skills and contact details live in `src/data/portfolio.ts`. Skill counts and the project search are worked out from each project's `skills` list.
+Your profile, projects, skills, experience and contact details live in `src/data/portfolio.ts`. Social links are in `src/data/socials.ts` and skill icons in `src/data/techIcons.ts`. Skill counts and the project search are worked out from each project's `skills` list.
+
+## Pages
+
+Each page is a file in `src/pages`. If you add one, add its route in `src/App.tsx` and its name to `pageFiles` in `vite.config.ts`, so refreshing that page works on GitHub Pages.
 
 ## Publish
 
