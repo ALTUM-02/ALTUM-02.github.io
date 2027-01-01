@@ -1,3 +1,13 @@
+export const profile = {
+  firstName: "Martin",
+  lastName: "George",
+  initials: "MG",
+  github: "ALTUM-02",
+  roles: "Full-Stack Developer · Problem Solver · Creator",
+  status: "Open to new projects",
+  timeZone: "Africa/Dar_es_Salaam",
+};
+
 export type Project = {
   title: string;
   desc: string;
@@ -65,6 +75,68 @@ export const skillGroups: SkillGroup[] = [
     skills: ["Git", "GitHub", "Vite", "VS Code"],
   },
 ];
+
+export const technologyCount = skillGroups.flatMap((group) => group.skills).length;
+
+// How confident I am with my main skills, out of 100.
+export const proficiency = [
+  { name: "React", category: "Frontend", level: 95 },
+  { name: "TypeScript", category: "Frontend", level: 90 },
+  { name: "Django", category: "Backend", level: 92 },
+  { name: "Python", category: "Backend", level: 95 },
+];
+
+export type Experience = {
+  type: "work" | "education";
+  title: string;
+  company: string;
+  location: string;
+  duration: string;
+  description: string;
+};
+
+export const experiences: Experience[] = [
+  {
+    type: "education",
+    title: "Digital Content & Broadcasting Engineering Student",
+    company: "University of Dodoma",
+    location: "Dodoma, Tanzania",
+    duration: "2025 - Present",
+    description:
+      "Currently pursuing a degree in Digital Content & Broadcasting Engineering, gaining a strong foundation in multimedia technologies, content creation, and broadcasting principles.",
+  },
+  {
+    type: "work",
+    title: "Full-Stack Developer",
+    company: "Tech Startup",
+    location: "Dodoma, Tanzania",
+    duration: "2025 - Present",
+    description:
+      "Currently in a learning phase, gaining hands-on experience in full-stack development by using modern web technologies to build scalable and user-friendly applications, while collaborating with cross-functional teams to deliver impactful software solutions.",
+  },
+];
+
+// The category is worked out from the skills, so new projects sort themselves.
+export const categories = ["All", "Full-Stack", "Django", "React"] as const;
+export type Category = (typeof categories)[number];
+
+export const categoryOf = ({ skills }: Project): Exclude<Category, "All"> => {
+  if (skills.includes("Django")) return skills.includes("React") ? "Full-Stack" : "Django";
+  return "React";
+};
+
+export const categoryColors: Record<Category, string> = {
+  All: "#3B6790",
+  "Full-Stack": "#FF6F00",
+  Django: "#22A06B",
+  React: "#4C8DFF",
+};
+
+export const slugOf = (project: Project) =>
+  project.title.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+
+export const projectsLink = (skill: string) =>
+  `/projects?q=${encodeURIComponent(skill)}`;
 
 export const countProjects = (skill: string) =>
   projects.filter((project) => project.skills.includes(skill)).length;

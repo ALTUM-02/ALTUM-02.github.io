@@ -1,5 +1,6 @@
 import { useEffect, useRef, type KeyboardEvent } from "react";
 import { createPortal } from "react-dom";
+import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { X } from "lucide-react";
 import type { Project } from "../data/portfolio";
@@ -93,13 +94,12 @@ function ProjectModal({ project, onClose }: Props) {
           ))}
         </ul>
 
-        <a
-          href="#contact"
-          onClick={onClose}
+        <Link
+          to="/contact"
           className="block bg-sky-400 text-slate-900 font-medium px-4 py-3 rounded-lg text-center hover:bg-sky-300 transition"
         >
           Ask Me About This Project
-        </a>
+        </Link>
       </motion.div>
     </motion.div>,
     document.body

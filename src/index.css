@@ -3,24 +3,169 @@
 /* The theme button sets .dark on <html>; without this line Tailwind 4 only follows the OS. */
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Every colour that changes with the theme lives here, so components need no theme logic. */
+:root {
+  --page: #f8faff;
+  --card: #ffffff;
+  --card-line: #dfe5ee;
+  --panel: rgba(240, 244, 255, 0.88);
+  --panel-line: rgba(59, 103, 144, 0.22);
+  --chip: #eef2f8;
+  --ink: #111827;
+  --body: #374151;
+  --muted: #566074;
+  --brand-ink: #2f5a82;
+  --accent-ink: #b54c00;
+  --grid: rgba(59, 103, 144, 0.06);
+}
+
+.dark {
+  --page: #080d1c;
+  --card: rgba(25, 34, 52, 0.72);
+  --card-line: rgba(75, 88, 112, 0.5);
+  --panel: rgba(8, 13, 28, 0.85);
+  --panel-line: rgba(91, 135, 176, 0.28);
+  --chip: rgba(55, 65, 81, 0.6);
+  --ink: #ffffff;
+  --body: #d1d5db;
+  --muted: #9aa7bb;
+  --brand-ink: #7fb0dd;
+  --accent-ink: #ff9142;
+  --grid: rgba(91, 135, 176, 0.07);
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-card: var(--card);
+  --color-card-line: var(--card-line);
+  --color-panel: var(--panel);
+  --color-panel-line: var(--panel-line);
+  --color-chip: var(--chip);
+  --color-ink: var(--ink);
+  --color-body: var(--body);
+  --color-muted: var(--muted);
+  --color-brand-ink: var(--brand-ink);
+  --color-accent-ink: var(--accent-ink);
+  --color-brand: #3b6790;
+  --color-accent: #ff6f00;
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
 html {
+  color-scheme: light;
   scroll-behavior: smooth;
-  scroll-padding-top: 4rem;
+  scroll-padding-top: 5rem;
+  scrollbar-width: thin;
+  scrollbar-color: #3b6790 transparent;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--page);
+  color: var(--body);
+}
+
+::selection {
+  background: #3b6790;
+  color: #fff;
 }
 
 button {
   cursor: pointer;
 }
 
+:focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 3px;
+}
+
 /* The custom cursor replaces the normal one only where there is a mouse. */
 @media (pointer: fine) {
-  html {
-    cursor: none;
+  *,
+  *::before,
+  *::after {
+    cursor: none !important;
+  }
+}
+
+@utility gradient-text {
+  background: linear-gradient(135deg, var(--brand-ink), #5b87b0 30%, var(--accent-ink) 60%, #a78bfa 80%, var(--brand-ink));
+  background-size: 300% 300%;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-shift 6s ease infinite;
+}
+
+@keyframes gradient-shift {
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* A light sweep across a button or link when it is hovered. */
+@utility shimmer {
+  position: relative;
+  overflow: hidden;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.18), transparent);
+    transform: translateX(-100%);
+    transition: transform 0.7s;
+  }
+
+  &:hover::after {
+    transform: translateX(100%);
+  }
+}
+
+@utility card {
+  background: var(--card);
+  border: 1px solid var(--card-line);
+  border-radius: 1.5rem;
+}
+
+@utility panel {
+  background: var(--panel);
+  border: 1px solid var(--panel-line);
+  border-radius: 1rem;
+  backdrop-filter: blur(16px);
+}
+
+@utility hero-glow {
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(59, 103, 144, 0.18), transparent 60%),
+    radial-gradient(ellipse at 80% 20%, rgba(255, 111, 0, 0.1), transparent 50%);
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
   }
 }

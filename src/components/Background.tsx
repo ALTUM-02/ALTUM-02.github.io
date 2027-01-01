@@ -5,7 +5,7 @@ const LINK_DISTANCE = 150;
 const COLOR = "56, 189, 248";
 
 // Drifting dots joined by lines, drawn behind the page.
-function Background() {
+function Background({ className = "fixed inset-0 -z-10" }: { className?: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -88,7 +88,7 @@ function Background() {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 w-full h-full -z-10"
+      className={`pointer-events-none w-full h-full ${className}`}
     />
   );
 }

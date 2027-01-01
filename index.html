@@ -13,7 +13,7 @@
     <meta property="og:url" content="https://altum-02.github.io/" />
     <!-- Loaded without blocking, so a slow font server never delays the page. -->
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Dots&display=swap" media="print" onload="this.media='all'" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" media="print" onload="this.media='all'" />
     <script>
       // Set the theme before first paint so the page never flashes the wrong one.
       (function () {
@@ -21,6 +21,13 @@
         try { saved = localStorage.getItem("theme"); } catch (e) { /* storage blocked */ }
         var dark = saved !== "light";
         document.documentElement.classList.toggle("dark", dark);
+      })();
+
+      // Links to the old one-page site, such as /#projects, open the matching page.
+      (function () {
+        var pages = { "#projects": "/projects", "#skills": "/skills", "#experience": "/skills", "#contact": "/contact" };
+        var page = location.pathname === "/" && pages[location.hash];
+        if (page) history.replaceState(null, "", page);
       })();
     </script>
   </head>
