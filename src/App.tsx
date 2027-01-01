@@ -1,55 +1,87 @@
-import { useState } from "react";
-import { motion, MotionConfig, useScroll } from "framer-motion";
+import { useEffect, useState } from "react";
+import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
+import { AnimatePresence, motion, MotionConfig } from "framer-motion";
 
-import Background from "./components/Background";
-import ModernCursor from "./components/ModernCursor";
+import Assistant from "./components/Assistant";
+import Backdrop from "./components/effects/Backdrop";
+import Cursor from "./components/effects/Cursor";
+import Navbar from "./components/layout/Navbar";
+import ScrollSections from "./components/layout/ScrollSections";
+import StatusBar from "./components/layout/StatusBar";
+import { profile } from "./data/portfolio";
+import ContactPage from "./pages/ContactPage";
+import HomePage from "./pages/HomePage";
+import NotFoundPage from "./pages/NotFoundPage";
+import ProjectsPage from "./pages/ProjectsPage";
+import SkillsPage from "./pages/SkillsPage";
 
-import Navbar from "./sections/Navbar";
-import Hero from "./sections/Hero";
-import Home from "./sections/Home";
-import About from "./sections/About";
-import Projects from "./sections/Projects";
-import Skills from "./components/Skills";
-import Contact from "./sections/Contact";
-import Experience from "./components/Experience";
+const titles: Record<string, string> = {
+  "/": "Full-Stack Developer",
+  "/projects": "Projects",
+  "/skills": "Skills & Experience",
+  "/contact": "Contact",
+};
+
+function Pages() {
+  const location = useLocation();
+  // GitHub Pages can add a slash to the end of an address.
+  const path = location.pathname.replace(/(.)\/+$/, "$1");
+
+  useEffect(() => {
+    document.title = `${profile.firstName} ${profile.lastName} | ${titles[path] ?? "Page Not Found"}`;
+  }, [path]);
+
+  return (
+    <AnimatePresence
+      mode="wait"
+      initial={false}
+      // Jump to the top between pages, once the old one is out of sight.
+      onExitComplete={() => window.scrollTo({ top: 0, behavior: "instant" })}
+    >
+      <motion.main
+        key={path}
+        initial={{ opacity: 0, clipPath: "inset(0 100% 0 0)" }}
+        animate={{ opacity: 1, clipPath: "inset(0 0% 0 0)", transitionEnd: { clipPath: "none" } }}
+        exit={{ opacity: 0, clipPath: "inset(0 0 0 100%)" }}
+        transition={{ duration: 0.35, ease: [0.76, 0, 0.24, 1] }}
+        className="relative z-10 min-h-screen pt-[68px] pb-6"
+      >
+        <Routes location={location}>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/projects" element={<ProjectsPage />} />
+          <Route path="/skills" element={<SkillsPage />} />
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
+      </motion.main>
+    </AnimatePresence>
+  );
+}
 
 function App() {
-  const { scrollYProgress } = useScroll();
-  const [query, setQuery] = useState("");
+  // index.html has already set the theme by the time this runs.
+  const [dark, setDark] = useState(() => document.documentElement.classList.contains("dark"));
 
-  const showProjectsUsing = (skill: string) => {
-    setQuery(skill);
-    document.getElementById("projects")?.scrollIntoView();
-  };
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", dark);
+    try {
+      localStorage.setItem("theme", dark ? "dark" : "light");
+    } catch {
+      // Storage can be blocked; the theme still changes for this visit.
+    }
+  }, [dark]);
 
   return (
     <MotionConfig reducedMotion="user">
-    {/* Outside the page wrapper so it stays above the project popup */}
-    <ModernCursor />
-
-    <div className="relative isolate bg-white text-black dark:bg-slate-900 dark:text-white transition-colors duration-300 overflow-hidden">
-
-      {/* 🔥 Scroll Progress Bar */}
-      <motion.div
-        className="fixed top-0 left-0 w-full h-1 origin-left bg-sky-400 z-[999]"
-        style={{ scaleX: scrollYProgress }}
-      />
-
-      {/* 🔥 Effects */}
-      <Background />
-
-      {/* 🔥 Navbar */}
-      <Navbar />
-
-      {/* 🔥 Sections */}
-      <Hero />
-      <Home />
-      <About />
-      <Projects query={query} onQueryChange={setQuery} />
-      <Contact />
-      <Experience />
-      <Skills onPickSkill={showProjectsUsing} />
-    </div>
+      <BrowserRouter>
+        <Backdrop dark={dark} />
+        <Navbar dark={dark} onToggleTheme={() => setDark(!dark)} />
+        <Pages />
+        <ScrollSections />
+        <Assistant />
+        <StatusBar />
+        <Cursor />
+      </BrowserRouter>
     </MotionConfig>
   );
 }
