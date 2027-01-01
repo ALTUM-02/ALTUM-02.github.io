@@ -78,9 +78,12 @@ button {
   cursor: pointer;
 }
 
-:focus-visible {
-  outline: 2px solid var(--accent-ink);
-  outline-offset: 3px;
+/* In the base layer so inputs with their own focus style can replace it. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--accent-ink);
+    outline-offset: 3px;
+  }
 }
 
 /* The custom cursor replaces the normal one only where there is a mouse. */

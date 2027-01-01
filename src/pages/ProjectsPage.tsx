@@ -123,7 +123,7 @@ function ProjectsPage() {
                 className="md:h-full"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.9 }}
+                exit={{ opacity: 0, scale: 0.9, transition: { duration: 0.15 } }}
                 transition={{ delay: index * 0.04, type: "spring", stiffness: 220, damping: 24 }}
               >
                 <ProjectCard project={project} index={index} />
